@@ -32,3 +32,11 @@ open TimeTravelTradeoff
 #print axioms hasDerivAt_win
 #print axioms hasDerivAt_win1
 #print axioms win_clamped
+#print axioms misner_frame
+#print axioms misner_decomp
+#print axioms misner_norms
+#print axioms misner_margin
+#print axioms core_band
+#print axioms core_survives
+#print axioms planck_band
+#print axioms adaptive_chain
