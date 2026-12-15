@@ -1,10 +1,11 @@
 # Time travel tradeoff: Lean formalization
 
 This repository contains a Lean 4 formalization of the analytic core of the paper
-*Time Travel without Exotic Matter via Spider-Arm Clutching in Quadratic Gravity*
-(D. Bhattacharjee, S. Singha Roy and P. Samal).
+*The Chronology Protection Conjecture Fails under Bounded Back-Reaction*
+(D. Bhattacharjee, S. Singha Roy and P. Samal), the successor of
+*Time Travel without Exotic Matter via Spider-Arm Clutching in Quadratic Gravity*.
 
-All 30 theorems depend only on the standard axioms
+All 38 theorems depend only on the standard axioms
 `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no `admit` and no new axiom.
 Run `lake env lean Axioms.lean` to print the axioms of every theorem.
 
@@ -18,6 +19,7 @@ Run `lake env lean Axioms.lean` to print the axioms of every theorem.
 | `Chronology` | Timing of the closed timelike curve through a time-shifted wormhole, the quadratic bound `|h(u,u)| ≤ 4χ|u|²` for a perturbation with components bounded by `χ`, and survival of the curve when `4χ` is below its timelike margin. |
 | `Quadratic` | The throat identity for `R + αR²` gravity, the threshold for the radial null energy condition at the throat, the condition in every null direction, and positivity of the scalaron mass. |
 | `Warp` | `∫₀^π sin³ = 4/3`, the wall-thickness bound for the Alcubierre bubble, and the resulting lower bound on its negative energy. |
+| `Cores` | The Misner block `-w dv² - 2 dv du`: its orthonormal frame `E₀, E₁` (smooth across `w = 0`), the decomposition of `∂v` with Euclidean norm `1 + w²/4` and Lorentzian norm `-w`, the timelike margin `w/(1 + w²/4) ≥ 4w/5` on `0 < w ≤ 1`, the band inequalities `16c < Γ^(1+p) ⇒ 4cΓ^(-p) < Γ/4` (time-shifted wormhole) and `5c < w^(1+p) ⇒ 4cw^(-p) < 4w/5` (vacuum cores), survival of the closed orbits of the cores outside their band, and the chain bound `x(n) ≤ x(0) ∏ k_j^p` behind the doubling and adaptive laws. |
 | `Numerics` | `3.28 < π²/3 < 3.31`, `0.0023 < 11/(480π²) < 0.00233`, and the constants of the mesh. |
 
 The quantum energy inequality of Fewster and Thompson and the field equations of quadratic
