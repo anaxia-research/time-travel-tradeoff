@@ -1,0 +1,34 @@
+# Time travel tradeoff: Lean formalization
+
+This repository contains a Lean 4 formalization of the analytic core of the paper
+*Time Travel without Exotic Matter via Spider-Arm Clutching in Quadratic Gravity*
+(D. Bhattacharjee, S. Singha Roy and P. Samal).
+
+All 30 theorems depend only on the standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no `admit` and no new axiom.
+Run `lake env lean Axioms.lean` to print the axioms of every theorem.
+
+## What is proved
+
+| Module | Statements |
+|---|---|
+| `Window` | The clamped window `cos²(πt/τ)` on `[-τ/2, τ/2]`: its three moments `∫w² = 3τ/8`, `∫w'² = π²/(2τ)`, `∫w''² = 2π⁴/τ³`, its derivatives, and the vanishing of the window and its slope at the rims. |
+| `Tradeoff` | The Ford–Roman tradeoff along accelerated worldlines: from the Fewster–Thompson quantum energy inequality on the window (taken as a hypothesis), a negative energy density `-D` lasting proper time `τ` obeys `D ≤ π²/(3τ⁴) + a²/(6τ²) + 11a⁴/(480π²)`. The cap decreases in `τ` and tends to the acceleration floor; an eternal negative energy density along an inertial worldline is zero. |
+| `Mesh` | The spider-arm mesh: merging rims, the collapse estimate `G(n) ≤ θⁿG(0) + Σ θ^(n-1-j) e(j)`, the dyadic laws (cap falls by 16, budget by 8 per arm), the total budget `8/7` of the first arm's, and the collapse of the dyadic gap. |
+| `Chronology` | Timing of the closed timelike curve through a time-shifted wormhole, the quadratic bound `|h(u,u)| ≤ 4χ|u|²` for a perturbation with components bounded by `χ`, and survival of the curve when `4χ` is below its timelike margin. |
+| `Quadratic` | The throat identity for `R + αR²` gravity, the threshold for the radial null energy condition at the throat, the condition in every null direction, and positivity of the scalaron mass. |
+| `Warp` | `∫₀^π sin³ = 4/3`, the wall-thickness bound for the Alcubierre bubble, and the resulting lower bound on its negative energy. |
+| `Numerics` | `3.28 < π²/3 < 3.31`, `0.0023 < 11/(480π²) < 0.00233`, and the constants of the mesh. |
+
+The quantum energy inequality of Fewster and Thompson and the field equations of quadratic
+gravity enter as hypotheses; everything that follows from them is checked.
+
+## Building
+
+```
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+The toolchain is pinned in `lean-toolchain`, and Mathlib is pinned in `lakefile.toml`.
