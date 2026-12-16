@@ -57,3 +57,8 @@ open TimeTravelTradeoff
 #print axioms boost_lightcone
 #print axioms rindler_frame_tensor
 #print axioms thermal_continuation
+#print axioms backreaction_solves
+#print axioms sixteen_pi_k
+#print axioms killing_timelike_small_b
+#print axioms killing_timelike_band
+#print axioms band_small

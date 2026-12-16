@@ -176,4 +176,50 @@ theorem rindler_frame_tensor (ξ : ℝ) (hξ : ξ ≠ 0) : -1 + 4 * ξ ^ 2 * (1 
 theorem thermal_continuation (b : ℝ) :
     (-(2 * π / b) ^ 2) ^ 2 - 1 = (2 * π / b) ^ 4 - 1 := by ring
 
+
+/-! ## Misner space at every rapidity: the first-order back-reaction -/
+
+/-- The first-order Einstein tensor `diag(12c, -4c, 2(a+β+2c), 2(a+β+2c))` equals the source
+`8πG k diag(-3,1,1,1)` for `c = -2πGk`, `a + β = 8πGk`. -/
+theorem backreaction_solves (G k a β : ℝ) (h : a + β = 8 * π * G * k) :
+    12 * (-2 * π * G * k) = 8 * π * G * k * (-3) ∧
+    -4 * (-2 * π * G * k) = 8 * π * G * k * 1 ∧
+    2 * (a + β + 2 * (-2 * π * G * k)) = 8 * π * G * k * 1 := by
+  refine ⟨by ring, by ring, ?_⟩
+  rw [h]; ring
+
+/-- `16π k_b = ((2π/b)^4 - 1)/(90π)` with `k_b = ((2π/b)^4 - 1)/(1440π²)`. -/
+theorem sixteen_pi_k (b : ℝ) :
+    16 * π * (((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2)) = ((2 * π / b) ^ 4 - 1) / (90 * π) := by
+  have hπ : π ≠ 0 := Real.pi_ne_zero
+  field_simp
+  ring
+
+/-- For `b ≤ 2π` the Killing norm `-(ξ² + 16π k_b ℓ²)` is negative for every `ξ ≠ 0`. -/
+theorem killing_timelike_small_b (b ξ ℓ : ℝ) (hb : 0 < b) (hb2 : b ≤ 2 * π) (hξ : ξ ≠ 0) :
+    -(ξ ^ 2 + 16 * π * (((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2)) * ℓ ^ 2) < 0 := by
+  have h1 : 1 ≤ 2 * π / b := by rw [le_div_iff₀ hb]; linarith
+  have h2 : 1 ≤ (2 * π / b) ^ 4 := one_le_pow₀ h1
+  have hk : 0 ≤ ((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2) := by
+    apply div_nonneg (by linarith) (by positivity)
+  have : 0 < ξ ^ 2 := by positivity
+  have : 0 ≤ 16 * π * (((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2)) * ℓ ^ 2 := by
+    have := Real.pi_pos; positivity
+  linarith
+
+/-- Outside the band `ξ² > ℓ² (1 - (2π/b)^4)/(90π)` the Killing norm is negative. -/
+theorem killing_timelike_band (b ξ ℓ : ℝ)
+    (hξ : ℓ ^ 2 * ((1 - (2 * π / b) ^ 4) / (90 * π)) < ξ ^ 2) :
+    -(ξ ^ 2 + 16 * π * (((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2)) * ℓ ^ 2) < 0 := by
+  rw [show 16 * π * (((2 * π / b) ^ 4 - 1) / (1440 * π ^ 2)) * ℓ ^ 2
+      = -(ℓ ^ 2 * ((1 - (2 * π / b) ^ 4) / (90 * π))) by rw [sixteen_pi_k]; ring]
+  linarith
+
+/-- The band is below `0.06` Planck lengths: `(1 - (2π/b)^4)/(90π) < 0.0036`. -/
+theorem band_small (b : ℝ) : (1 - (2 * π / b) ^ 4) / (90 * π) < 0.0036 := by
+  have hp : 3.14 < π := Real.pi_gt_d2
+  have h4 : 0 ≤ (2 * π / b) ^ 4 := by positivity
+  rw [div_lt_iff₀ (by positivity)]
+  nlinarith
+
 end TimeTravelTradeoff
